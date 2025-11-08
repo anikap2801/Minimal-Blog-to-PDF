@@ -37,6 +37,10 @@ jobs:
           fi
 
       - name: Run tests
+        # This 'env' block is the critical fix.
+        # It securely passes your GitHub secret to the test environment.
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: |
           if [ -f package.json ] && npm list --depth=0 | grep -q jest; then
             npm test
