@@ -1,12 +1,12 @@
-const { JSDOM } = require("jsdom");
-const PDFDocument = require("pdfkit");
+const { JSDOM } = require('jsdom');
+const PDFDocument = require('pdfkit');
 
 /**
  * Extracts the main readable content from a blog HTML string.
  */
 function extractMainContent(html) {
-  if (!html || typeof html !== "string") {
-    throw new Error("Invalid HTML input");
+  if (!html || typeof html !== 'string') {
+    throw new Error('Invalid HTML input');
   }
 
   const dom = new JSDOM(html);
@@ -14,16 +14,16 @@ function extractMainContent(html) {
 
   // Remove common noise elements
   const unwantedSelectors = [
-    "script",
-    "style",
-    "nav",
-    "aside",
-    "footer",
-    "header",
-    ".advertisement",
-    ".ads",
-    ".sponsored",
-    ".promo",
+    'script',
+    'style',
+    'nav',
+    'aside',
+    'footer',
+    'header',
+    '.advertisement',
+    '.ads',
+    '.sponsored',
+    '.promo',
   ];
   unwantedSelectors.forEach(sel => {
     document.querySelectorAll(sel).forEach(el => el.remove());
@@ -31,12 +31,12 @@ function extractMainContent(html) {
 
   // Find main readable container
   const mainContent =
-    document.querySelector("article") ||
-    document.querySelector("main") ||
+    document.querySelector('article') ||
+    document.querySelector('main') ||
     document.body;
 
   // Extract and clean paragraphs
-  const paragraphs = Array.from(mainContent.querySelectorAll("p"))
+  const paragraphs = Array.from(mainContent.querySelectorAll('p'))
     .map(p => p.textContent.trim())
     .filter(Boolean);
 
@@ -48,37 +48,37 @@ function extractMainContent(html) {
  */
 function generatePDF(bodyContent, responseStream) {
   try {
-    const doc = new PDFDocument({ size: "A4", margin: 72 });
+    const doc = new PDFDocument({ size: 'A4', margin: 72 });
 
     // Pipe the PDF directly to the user's response
     doc.pipe(responseStream);
 
     // Header
-    doc.font("Helvetica-Bold").fontSize(16).text("Document Title", { align: "center" });
+    doc.font('Helvetica-Bold').fontSize(16).text('Document Title', { align: 'center' });
 
     // Body
     doc.moveDown();
-    doc.font("Helvetica").fontSize(12);
+    doc.font('Helvetica').fontSize(12);
 
-    if (typeof bodyContent === "string") {
-      bodyContent = bodyContent.split("\n");
+    if (typeof bodyContent === 'string') {
+      bodyContent = bodyContent.split('\n');
     }
 
     bodyContent.forEach(line => {
-      doc.text(line, { align: "justify" });
+      doc.text(line, { align: 'justify' });
       doc.moveDown(0.5);
     });
 
     // Footer
-    doc.font("Helvetica-Oblique").fontSize(10).text("Page 1", { align: "center" });
+    doc.font('Helvetica-Oblique').fontSize(10).text('Page 1', { align: 'center' });
 
     doc.end();
 
-    console.log("✅ PDF generation complete and sent to user.");
+    console.log('✅ PDF generation complete and sent to user.');
 
   } catch (err) {
-    console.error("Error generating PDF:", err);
-    responseStream.status(500).send("Error generating PDF");
+    console.error('Error generating PDF:', err);
+    responseStream.status(500).send('Error generating PDF');
   }
 }
 

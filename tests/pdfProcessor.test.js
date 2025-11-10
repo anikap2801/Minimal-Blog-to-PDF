@@ -25,8 +25,8 @@ describe('pdfProcessor - Unit Tests', () => {
         </html>`;
       
       const expected = [
-        "This is paragraph one.",
-        "This is paragraph two (with spaces)."
+        'This is paragraph one.',
+        'This is paragraph two (with spaces).'
       ];
 
       const result = extractMainContent(sampleHtml);
@@ -41,13 +41,13 @@ describe('pdfProcessor - Unit Tests', () => {
           <footer>This should be removed.</footer>
         </body>`;
       
-      const expected = ["This is the real content."];
+      const expected = ['This is the real content.'];
       const result = extractMainContent(sampleHtml);
       expect(result).toEqual(expected);
     });
 
     it('should return an empty array if no paragraphs are found', () => {
-      const sampleHtml = "<main><h1>Just a title</h1><div>No paragraphs here.</div></main>";
+      const sampleHtml = '<main><h1>Just a title</h1><div>No paragraphs here.</div></main>';
       const result = extractMainContent(sampleHtml);
       expect(result).toEqual([]);
     });

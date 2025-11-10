@@ -3,7 +3,7 @@ const nock = require('nock'); // For "faking" the axios.get call
 const { app, server } = require('../src/server'); // Import your app
 
 // --- This is the fake HTML we will "get" from our fake URL ---
-const MOCK_HTML = "<html><body><p>This is the first paragraph.</p><p>This is the second.</p></body></html>";
+const MOCK_HTML = '<html><body><p>This is the first paragraph.</p><p>This is the second.</p></body></html>';
 const TEST_URL = 'http://fake-blog-url.com';
 
 // This runs AFTER all tests are finished

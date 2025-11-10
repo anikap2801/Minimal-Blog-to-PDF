@@ -23,12 +23,12 @@ router.post('/generate', async (req, res) => {
   try {
     // --- STEP 1: Get content (Your missing piece) ---
     // --- STEP 1: Get content (Your missing piece) ---
-logger.info(`Fetching article from: ${url}`);
-const { data: html } = await axios.get(url, {
-  headers: {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36'
-  }
-});
+    logger.info(`Fetching article from: ${url}`);
+    const { data: html } = await axios.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36'
+      }
+    });
 
     // --- STEP 2: Extract text (Your User Story 2) ---
     const paragraphs = extractMainContent(html);
