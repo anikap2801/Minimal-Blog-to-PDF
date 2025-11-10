@@ -1,6 +1,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const adminRoutes = require('./routes/adminRoutes');
+const logger = require('./utils/logger'); // <-- 1. IMPORT THE LOGGER
 
 // Load environment variables from .env file
 dotenv.config();
@@ -22,7 +23,8 @@ const PORT = process.env.PORT || 3000;
 
 // Start the server
 const server = app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  // 2. USE THE LOGGER INSTEAD OF CONSOLE.LOG
+  logger.info(`Server running on port ${PORT}`);
 });
 
 // Export the app for testing
