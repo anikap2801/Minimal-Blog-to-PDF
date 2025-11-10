@@ -1,7 +1,7 @@
 {
   "name": "blog-to-pdf-converter",
   "version": "1.0.0",
-  "description": "Minimal Blog to PDF Converter with Admin Auth",
+  "description": "Minimal Blog to PDF Converter with Admin Auth and Secure Logging",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -13,7 +13,8 @@
     "bcrypt": "^5.1.1",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
-    "jsonwebtoken": "^9.0.2"
+    "jsonwebtoken": "^9.0.2",
+    "winston": "^3.11.0"
   },
   "devDependencies": {
     "eslint": "^8.53.0",

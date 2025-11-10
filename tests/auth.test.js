@@ -1,3 +1,4 @@
+require('dotenv').config();
 const request = require('supertest');
 const { app, server } = require('../src/server'); // Import app and server
 
