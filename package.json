@@ -1,25 +1,32 @@
 {
   "name": "blog-to-pdf-converter",
   "version": "1.0.0",
-  "description": "Minimal Blog to PDF Converter with Admin Auth",
+  "description": "Minimal Blog to PDF Converter with Admin Auth and Secure Logging",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "jest",
+    "test": "jest --runInBand",
     "lint": "eslint src/ tests/"
   },
   "dependencies": {
+    "axios": "^1.13.2",
+    "axios-retry": "^4.5.0",
     "bcrypt": "^5.1.1",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
-    "jsonwebtoken": "^9.0.2"
+    "jsdom": "^20.0.3",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.17.2",
+    "validator": "^13.11.0",
+    "winston": "^3.11.0"
   },
   "devDependencies": {
     "eslint": "^8.53.0",
     "jest": "^29.7.0",
+    "nock": "^14.0.10",
     "nodemon": "^3.0.1",
-    "supertest": "^6.3.3"
+    "supertest": "^6.3.4"
   },
   "jest": {
     "testEnvironment": "node",
