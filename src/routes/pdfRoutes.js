@@ -67,7 +67,7 @@ router.post('/convert', async (req, res) => {
     logger.info(`[Puppeteer] Sending file to user: ${outputPath}`);
     res.download(outputPath, 'blog.pdf', (err) => {
       if (err) {
-        logger.error(`[Puppeteer] Error sending file to user:`, err);
+        logger.error('[Puppeteer] Error sending file to user:', err);
       }
 
       // 4. Delete temporary file

@@ -7,7 +7,7 @@ const fs = require('fs');
 
 // ✅ Correctly mock the Puppeteer service
 jest.mock('../src/services/puppeteerConverter', () => ({
-  blogToPDF: jest.fn(async (url) => {
+  blogToPDF: jest.fn(async (_)=> {
     const fs = require('fs');
     const path = require('path');
     const tempFile = path.join(__dirname, 'mock-pdf-file.pdf');
