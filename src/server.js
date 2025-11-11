@@ -1,7 +1,10 @@
+// server.js (This is her file, with your 2 lines added)
+
 const express = require('express');
 const dotenv = require('dotenv');
 const adminRoutes = require('./routes/adminRoutes');
-const logger = require('./utils/logger'); // <-- 1. IMPORT THE LOGGER
+const pdfRoutes = require('./routes/pdfRoutes'); // <-- 1. YOUR NEW LINE
+const logger = require('./utils/logger'); // <-- This was already here
 
 // Load environment variables from .env file
 dotenv.config();
@@ -13,6 +16,7 @@ app.use(express.json());
 
 // Mount the admin routes
 app.use('/api/admin', adminRoutes);
+app.use('/api/pdf', pdfRoutes); // <-- 2. YOUR NEW LINE
 
 // Simple root route
 app.get('/', (req, res) => {
