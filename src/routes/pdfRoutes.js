@@ -21,7 +21,7 @@ router.post('/generate', async (req, res) => {
   if (!url || !validator.isURL(url, { protocols: ['http','https'], require_protocol: true })) {
     
     // Define the standardized error message
-    const errorMessage = "Invalid URL provided. Please enter a valid URL (e.g., https://example.com).";
+    const errorMessage = 'Invalid URL provided. Please enter a valid URL (e.g., https://example.com).';
     
     // Log the warning
     logger.warn(`PDF generation failed: ${errorMessage}. URL received: ${url}`);

@@ -43,7 +43,8 @@ describe('PDF API - Integration Tests', () => {
 
     // Check for the error
     expect(response.status).toBe(400);
-    expect(response.body.message).toBe('URL is required');
+    // --- FIX 1: Updated to expect the new standardized error message ---
+    expect(response.body.message).toBe('Invalid URL provided. Please enter a valid URL (e.g., https://example.com).');
   });
 
   // --- Test Case 3: Failure (The external website is down) ---
@@ -61,7 +62,8 @@ describe('PDF API - Integration Tests', () => {
 
     // 3. Check that our server caught the error and sent its own 500
     expect(response.status).toBe(500);
-    expect(response.body.message).toBe('Server error');
+    // --- FIX 2: Updated to expect the more specific 500 error message ---
+    expect(response.body.message).toBe('Server error while processing PDF');
   });
 
 });
