@@ -1,6 +1,7 @@
 const express = require('express');
 const axios = require('axios');
 const router = express.Router();
+const validator = require('validator'); // <-- 1. IMPORT VALIDATOR
 
 // Import your two functions from your new file
 const { extractMainContent, generatePDF } = require('../utils/pdfProcessor');
@@ -15,13 +16,24 @@ const logger = require('../utils/logger'); // Use your friend's logger
 router.post('/generate', async (req, res) => {
   const { url } = req.body;
 
-  if (!url) {
-    logger.warn('PDF generation failed: No URL provided');
-    return res.status(400).json({ message: 'URL is required' });
+  // --- SUBTASK 1 & 2: URL Validation & Standardized Error ---
+  // Check if URL exists and is a valid URL format (requires http/https).
+  if (!url || !validator.isURL(url, { protocols: ['http','https'], require_protocol: true })) {
+    
+    // Define the standardized error message
+    const errorMessage = "Invalid URL provided. Please enter a valid URL (e.g., https://example.com).";
+    
+    // Log the warning
+    logger.warn(`PDF generation failed: ${errorMessage}. URL received: ${url}`);
+    
+    // Return the standardized error for the frontend team (for Subtask 3)
+    return res.status(400).json({ message: errorMessage });
   }
+  // --------------------------------------------------------
+
+  // --- Your existing code continues below ---
 
   try {
-    // --- STEP 1: Get content (Your missing piece) ---
     // --- STEP 1: Get content (Your missing piece) ---
     logger.info(`Fetching article from: ${url}`);
     const { data: html } = await axios.get(url, {
@@ -44,7 +56,8 @@ router.post('/generate', async (req, res) => {
 
   } catch (error) {
     logger.error(`Error in PDF generation process: ${error.message}`, error);
-    res.status(500).json({ message: 'Server error' });
+    // Use a generic message for the user, but log the specific error
+    res.status(500).json({ message: 'Server error while processing PDF' });
   }
 });
 
