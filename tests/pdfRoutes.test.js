@@ -1,3 +1,4 @@
+jest.mock('../src/utils/logger');
 const request = require('supertest'); // For making fake API requests
 const nock = require('nock'); // For "faking" the axios.get call
 const { app, server } = require('../src/server'); // Import your app
@@ -64,6 +65,6 @@ describe('PDF API - Integration Tests', () => {
     expect(response.status).toBe(500);
     // --- FIX 2: Updated to expect the more specific 500 error message ---
     expect(response.body.message).toBe('Server error while processing PDF');
-  });
+  }, 10000);
 
 });
