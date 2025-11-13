@@ -1,0 +1,5 @@
+# Ignore all files in temp directory
+*
+
+# But keep this .gitignore file
+!.gitignore

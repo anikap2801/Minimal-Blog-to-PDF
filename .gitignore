@@ -21,3 +21,5 @@ yarn-error.log*
 
 # coverage directory
 /coverage
+# Temporary PDF files
+temp/*.pdf
