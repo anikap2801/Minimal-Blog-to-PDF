@@ -4,6 +4,16 @@ class URLSanitizer {
     this.allowedProtocols = new Set(['https:']);
   }
 
+  /**
+   * Simple validation method that returns true/false (for compatibility)
+   * @param {string} url - URL to validate
+   * @returns {boolean}
+   */
+  isValidUrl(url) {
+    const result = this.sanitizeURL(url);
+    return result.isValid;
+  }
+
   sanitizeURL(url) {
     try {
       // Check if URL is provided and is a string
