@@ -17,12 +17,14 @@
     "indent": ["error", 2],
     "comma-dangle": ["error", "never"],
     "no-trailing-spaces": "error",
-    "eol-last": ["error", "always"]
+    "eol-last": ["error", "always"],
+    "no-multiple-empty-lines": ["error", { "max": 1 }]
   },
   "ignorePatterns": [
     "node_modules/",
     "coverage/",
     "dist/",
-    "build/"
+    "build/",
+    "*.config.js"
   ]
 }
