@@ -1,15 +1,8 @@
-// This is your unit test file.
-// It tests your functions without the API.
-
-// We need to fix the path. Your code is in `src/utils/`
 const { extractMainContent } = require('../src/utils/pdfProcessor');
 
 describe('pdfProcessor - Unit Tests', () => {
-
-  // --- Tests for User Story 2 (Extract) ---
   describe('extractMainContent', () => {
-
-    it('should extract paragraphs from a main or article tag', () => {
+    test('should extract paragraphs from main or article tag', () => {
       const sampleHtml = `
         <html>
           <body>
@@ -28,12 +21,11 @@ describe('pdfProcessor - Unit Tests', () => {
         'This is paragraph one.',
         'This is paragraph two (with spaces).'
       ];
-
       const result = extractMainContent(sampleHtml);
       expect(result).toEqual(expected);
     });
 
-    it('should remove unwanted elements like navs, scripts, and footers', () => {
+    test('should remove unwanted elements like navs, scripts, footers', () => {
       const sampleHtml = `
         <body>
           <script>console.log("bad")</script>
@@ -46,23 +38,15 @@ describe('pdfProcessor - Unit Tests', () => {
       expect(result).toEqual(expected);
     });
 
-    it('should return an empty array if no paragraphs are found', () => {
-      const sampleHtml = '<main><h1>Just a title</h1><div>No paragraphs here.</div></main>';
+    test('should return empty array if no paragraphs found', () => {
+      const sampleHtml = '<main><h1>Just a title</h1><div>No paragraphs.</div></main>';
       const result = extractMainContent(sampleHtml);
       expect(result).toEqual([]);
     });
 
-    it('should throw an error for invalid HTML input', () => {
-      // Test that the function correctly throws an error when given bad input
+    test('should throw error for invalid HTML input', () => {
       expect(() => extractMainContent(null)).toThrow('Invalid HTML input');
       expect(() => extractMainContent(undefined)).toThrow('Invalid HTML input');
     });
-
   });
-
-  // --- Note on User Story 1 (PDF) ---
-  // We will test `generatePDF` in the *integration test*.
-  // It's much more effective to test it by checking the
-  // API response, rather than mocking a response stream here.
-
 });

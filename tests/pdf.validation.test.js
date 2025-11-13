@@ -1,54 +1,72 @@
 const request = require('supertest');
-const { app, server } = require('../src/server'); // Import app and server from your server.js
+const { app, server } = require('../src/server');
 
-// This file implements Subtask 4 (Backend Unit Tests) for the URL Validation User Story.
-// Jest will automatically find and run this file.
-
-// We must close the server after all tests are done,
-// otherwise Jest might hang.
 afterAll((done) => {
   server.close(done);
 });
 
-describe('POST /api/pdf/generate URL Validation', () => {
+describe('POST /api/pdf/generate URL Validation (URLSanitizer)', () => {
+  
+  test('should return 400 for HTTP URL (HTTPS only)', async () => {
+    const response = await request(app)
+      .post('/api/pdf/generate')
+      .send({ url: 'http://example.com' });
+    
+    expect(response.statusCode).toBe(400);
+    expect(response.body.message).toContain('Only HTTPS protocol is allowed');
+  });
 
-  it('should return 400 for an invalid URL string', async () => {
+  test('should return 400 for invalid URL string', async () => {
     const response = await request(app)
       .post('/api/pdf/generate')
       .send({ url: 'not_a_real_url' });
-
+    
     expect(response.statusCode).toBe(400);
-    expect(response.body.message).toContain('Invalid URL provided');
+    expect(response.body.message).toContain('Invalid URL format');
   });
 
-  it('should return 400 for a URL without a protocol (e.g., example.com)', async () => {
+  test('should return 400 for URL without protocol', async () => {
     const response = await request(app)
       .post('/api/pdf/generate')
       .send({ url: 'example.com' });
-
+    
     expect(response.statusCode).toBe(400);
-    expect(response.body.message).toContain('Invalid URL provided');
+    expect(response.body.message).toContain('Invalid URL format');
   });
 
-  it('should return 400 for an empty URL string', async () => {
+  test('should return 400 for empty URL string', async () => {
     const response = await request(app)
       .post('/api/pdf/generate')
       .send({ url: '' });
-
+    
     expect(response.statusCode).toBe(400);
-    expect(response.body.message).toContain('Invalid URL provided');
+    expect(response.body.message).toContain('URL cannot be empty');
   });
 
-  it('should return 400 for a missing URL (empty body)', async () => {
+  test('should return 400 for missing URL (empty body)', async () => {
     const response = await request(app)
       .post('/api/pdf/generate')
-      .send({}); // Empty body
-
+      .send({});
+    
     expect(response.statusCode).toBe(400);
-    expect(response.body.message).toContain('Invalid URL provided');
+    expect(response.body.message).toContain('URL cannot be empty');
   });
 
-  // Note: We are NOT testing a *valid* URL here (e.g., https://example.com)
-  // because that would require mocking the 'axios' call, which is part of your *other* user stories.
-  // These 4 tests are sufficient to prove *this* user story (validation) is complete.
+  test('should return 400 for localhost', async () => {
+    const response = await request(app)
+      .post('/api/pdf/generate')
+      .send({ url: 'https://localhost' });
+    
+    expect(response.statusCode).toBe(400);
+    expect(response.body.message).toContain('suspicious or malicious');
+  });
+
+  test('should return 400 for IP address', async () => {
+    const response = await request(app)
+      .post('/api/pdf/generate')
+      .send({ url: 'https://192.168.1.1' });
+    
+    expect(response.statusCode).toBe(400);
+    expect(response.body.message).toContain('suspicious or malicious');
+  });
 });

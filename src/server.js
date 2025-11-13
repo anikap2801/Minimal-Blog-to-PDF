@@ -4,7 +4,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const adminRoutes = require('./routes/adminRoutes');
 const pdfRoutes = require('./routes/pdfRoutes');
-const parserRoutes = require('./routes/parserRoutes'); // ✅ Correct path
+const parserRoutes = require('./routes/parserRoutes'); 
 const logger = require('./utils/logger');
 
 // Load environment variables from .env file
@@ -18,7 +18,7 @@ app.use(express.json());
 // Mount routes
 app.use('/api/admin', adminRoutes);
 app.use('/api/pdf', pdfRoutes);
-app.use('/api/parser', parserRoutes); // ✅ Mount parser routes
+app.use('/api/parser', parserRoutes); 
 
 // Root route
 app.get('/', (req, res) => {
