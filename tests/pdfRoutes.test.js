@@ -1,14 +1,13 @@
-// tests/pdfRoutes.test.js
+require('dotenv').config();
 
 jest.mock('../src/utils/logger');
 const request = require('supertest');
 const nock = require('nock');
 const fs = require('fs');
 
-
-// ✅ Correctly mock the Puppeteer service
+// Mock Puppeteer service
 jest.mock('../src/services/puppeteerConverter', () => ({
-  blogToPDF: jest.fn(async (_)=> {
+  blogToPDF: jest.fn(async (_) => {
     const fs = require('fs');
     const path = require('path');
     const tempFile = path.join(__dirname, 'mock-pdf-file.pdf');
@@ -20,11 +19,9 @@ jest.mock('../src/services/puppeteerConverter', () => ({
 const { app, server } = require('../src/server');
 
 const MOCK_HTML = '<html><body><p>This is the first paragraph.</p><p>This is the second.</p></body></html>';
-const TEST_URL = 'http://fake-blog-url.com';
+const TEST_URL = 'https://fake-blog-url.com'; // ✅ Changed to HTTPS
 
-// ========================================================
-// HELPER: Register & Login Admin for Parser Tests
-// ========================================================
+// Helper: Register & Login Admin
 async function registerAndLoginAdmin(app) {
   const testUser = {
     username: `admin_${Date.now()}`,
@@ -44,21 +41,17 @@ async function registerAndLoginAdmin(app) {
   return loginRes.body.token;
 }
 
-// ========================================================
-// CLEANUP
-// ========================================================
-afterAll(() => {
-  server.close();
+// Cleanup
+afterAll((done) => {
+  server.close(done);
   nock.cleanAll();
   const mockFile = `${__dirname}/mock-pdf-file.pdf`;
   if (fs.existsSync(mockFile)) fs.unlinkSync(mockFile);
 });
 
-// ========================================================
-// EXISTING TESTS - PDF GENERATION & CONVERSION
-// ========================================================
 describe('PDF API Integration - Full System Behavior', () => {
-  it('should fetch, extract, and return a PDF on success', async () => {
+  
+  test('should fetch, extract, and return PDF on success', async () => {
     nock(TEST_URL).get('/').reply(200, MOCK_HTML, { 'Content-Type': 'text/html' });
 
     const response = await request(app)
@@ -70,15 +63,16 @@ describe('PDF API Integration - Full System Behavior', () => {
     expect(response.body.length).toBeGreaterThan(500);
   });
 
-  it('should return a 400 error if no URL is provided', async () => {
-    const response = await request(app).post('/api/pdf/generate').send({});
+  test('should return 400 if no URL provided', async () => {
+    const response = await request(app)
+      .post('/api/pdf/generate')
+      .send({});
+    
     expect(response.status).toBe(400);
-    expect(response.body.message).toBe(
-      'Invalid URL provided. Please enter a valid URL (e.g., https://example.com).'
-    );
+    expect(response.body.message).toBe('URL cannot be empty');
   });
 
-  it('should return a 500 error if the external fetch fails', async () => {
+  test('should return 500 if external fetch fails', async () => {
     nock(TEST_URL).get('/bad-link').reply(500);
 
     const response = await request(app)
@@ -89,7 +83,7 @@ describe('PDF API Integration - Full System Behavior', () => {
     expect(response.body.message).toBe('Server error while processing PDF');
   }, 10000);
 
-  it('should handle Puppeteer PDF conversion correctly', async () => {
+  test('should handle Puppeteer PDF conversion correctly', async () => {
     const response = await request(app)
       .post('/api/pdf/convert')
       .send({ url: TEST_URL });
@@ -99,16 +93,16 @@ describe('PDF API Integration - Full System Behavior', () => {
     expect(response.headers['content-disposition']).toContain('attachment; filename="blog.pdf"');
   }, 15000);
 
-  it('should return 400 for invalid URL during Puppeteer conversion', async () => {
+  test('should return 400 for invalid URL during Puppeteer conversion', async () => {
     const response = await request(app)
       .post('/api/pdf/convert')
       .send({ url: 'not-a-valid-url' });
 
     expect(response.status).toBe(400);
-    expect(response.body.message).toContain('Invalid URL provided');
+    expect(response.body.message).toContain('Invalid URL format');
   });
 
-  it('should return 500 if Puppeteer conversion fails', async () => {
+  test('should return 500 if Puppeteer conversion fails', async () => {
     const { blogToPDF } = require('../src/services/puppeteerConverter');
     blogToPDF.mockRejectedValueOnce(new Error('Simulated Puppeteer failure'));
 
@@ -120,9 +114,6 @@ describe('PDF API Integration - Full System Behavior', () => {
     expect(response.body.message).toBe('Server error during PDF conversion');
   });
 
-  // ======================================================================
-  // NEW TESTS: Integration for Parser & Monitoring User Stories
-  // ======================================================================
   describe('Parser API Integration - Blog Parsing & Monitoring', () => {
     let testToken = '';
 
@@ -130,7 +121,7 @@ describe('PDF API Integration - Full System Behavior', () => {
       testToken = await registerAndLoginAdmin(app);
     });
 
-    it('should allow admin to update parsing rules successfully', async () => {
+    test('should allow admin to update parsing rules successfully', async () => {
       const response = await request(app)
         .post('/api/parser/update-rules')
         .set('Authorization', `Bearer ${testToken}`)
@@ -142,7 +133,7 @@ describe('PDF API Integration - Full System Behavior', () => {
       expect(response.body).toHaveProperty('message', 'Parsing rules updated successfully.');
     });
 
-    it('should parse a sample HTML blog with updated rules', async () => {
+    test('should parse sample HTML blog with updated rules', async () => {
       const html = `
         <html>
           <body>
@@ -165,7 +156,7 @@ describe('PDF API Integration - Full System Behavior', () => {
       expect(response.body.parsedData.author).toBe('Test Author');
     });
 
-    it('should return conversion logs and include previous parsing activity', async () => {
+    test('should return conversion logs and include previous parsing activity', async () => {
       const response = await request(app)
         .get('/api/parser/logs')
         .set('Authorization', `Bearer ${testToken}`);
