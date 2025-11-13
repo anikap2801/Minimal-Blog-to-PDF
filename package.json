@@ -24,8 +24,9 @@
     "puppeteer": "^23.7.1",
     "winston": "^3.17.0"
   },
+
   "devDependencies": {
-    "eslint": "^9.14.0",
+    "eslint": "^8.57.0",
     "jest": "^29.7.0",
     "nock": "^14.0.0",
     "nodemon": "^3.1.7",
