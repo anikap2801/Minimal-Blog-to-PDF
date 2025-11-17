@@ -1,4 +1,15 @@
 // tests/setup.js
+// Polyfill File constructor for cheerio/undici
+if (typeof File === "undefined") {
+  global.File = class File extends Blob {
+    constructor(chunks, filename, options = {}) {
+      super(chunks, options);
+      this.name = filename;
+      this.lastModified = options.lastModified || Date.now();
+    }
+  };
+}
+
 
 // Load env variables for tests
 require("dotenv").config();

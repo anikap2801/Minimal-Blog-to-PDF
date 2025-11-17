@@ -599,6 +599,12 @@
       "username": "admin_1763366909728",
       "password": "$2b$10$pmF6K2f99jPsi9BZ7uorRutFcDp.k8aO3NASdRTYndUoVHrVIOJ4K",
       "role": "admin"
+    },
+    {
+      "id": 101,
+      "username": "admin_1763367246151",
+      "password": "$2b$10$eXn8UJ6IHkk7/51FevBhweuoYL8Cc.uOCrx/t5Q1/uSJnhznPjWQK",
+      "role": "admin"
     }
   ]
 }
