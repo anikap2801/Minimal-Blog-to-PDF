@@ -581,6 +581,18 @@
       "username": "admin_1763360647894",
       "password": "$2b$10$s66kBduHrqgZveOv.RgpOOyQ9z69NQg0OxDWKKXhin1pq8sF4KQAK",
       "role": "admin"
+    },
+    {
+      "id": 98,
+      "username": "admin_1763362985549",
+      "password": "$2b$10$C91wA7nyxCXH0rErt1df5O1NjrwaVMvTvq9ta9or1ab18mcVYthtK",
+      "role": "admin"
+    },
+    {
+      "id": 99,
+      "username": "admin_1763362985767",
+      "password": "$2b$10$g6rihWZhwsAMraBF47qn8.zN4pv2j6SMa5dz4vMQXhzweih0NINse",
+      "role": "admin"
     }
   ]
 }
