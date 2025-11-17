@@ -1,0 +1,95 @@
+.pdf-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.converter-card {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  padding: 2rem 3rem;
+  border-radius: 20px;
+  width: 500px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.converter-card h1 {
+  font-size: 28px;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.converter-card label {
+  display: block;
+  color: #bbb;
+  font-size: 14px;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.converter-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 1.4rem;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.toggle-group {
+  background: rgba(255,255,255,0.08);
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 1.2rem;
+  text-align: left;
+  color: white;
+}
+
+.toggle-group label {
+  display: block;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  background: linear-gradient(90deg, #7f52ff, #ff4fa3);
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-msg {
+  margin-top: 15px;
+  font-size: 15px;
+  color: #eee;
+}
+
+.top-bar {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+}
+
+.logout-btn {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}

@@ -22,11 +22,12 @@ module.exports = {
     ecmaVersion: 'latest',
   },
   rules: {
-    "indent": ["error", 2],
-    "linebreak-style": ["error", "unix"],
-    "quotes": ["error", "single"],
-    "semi": ["error", "always"],
-    "no-unused-vars": ["warn"],
-    "no-console": "off" // We allow 'no-console' but prefer 'logger'
-  }
+    indent: ['error', 2],
+    'linebreak-style': ['error', 'unix'],
+    quotes: ['error', 'single'],
+    semi: ['error', 'always'],
+    // 👇 Updated line to ignore unused vars starting with "_"
+    'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+    'no-console': 'off', // We allow 'no-console' but prefer 'logger'
+  },
 };

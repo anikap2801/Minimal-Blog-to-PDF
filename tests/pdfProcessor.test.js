@@ -1,15 +1,8 @@
-// This is your unit test file.
-// It tests your functions without the API.
-
-// We need to fix the path. Your code is in `src/utils/`
-const { extractMainContent } = require('../src/utils/pdfProcessor');
+const { extractMainContent, extractMainContentWithStats } = require('../backend/src/utils/pdfProcessor');
 
 describe('pdfProcessor - Unit Tests', () => {
-
-  // --- Tests for User Story 2 (Extract) ---
   describe('extractMainContent', () => {
-
-    it('should extract paragraphs from a main or article tag', () => {
+    test('should extract paragraphs from main or article tag', () => {
       const sampleHtml = `
         <html>
           <body>
@@ -28,12 +21,11 @@ describe('pdfProcessor - Unit Tests', () => {
         'This is paragraph one.',
         'This is paragraph two (with spaces).'
       ];
-
       const result = extractMainContent(sampleHtml);
       expect(result).toEqual(expected);
     });
 
-    it('should remove unwanted elements like navs, scripts, and footers', () => {
+    test('should remove unwanted elements like navs, scripts, footers', () => {
       const sampleHtml = `
         <body>
           <script>console.log("bad")</script>
@@ -46,23 +38,85 @@ describe('pdfProcessor - Unit Tests', () => {
       expect(result).toEqual(expected);
     });
 
-    it('should return an empty array if no paragraphs are found', () => {
-      const sampleHtml = '<main><h1>Just a title</h1><div>No paragraphs here.</div></main>';
+    test('should return empty array if no paragraphs found', () => {
+      const sampleHtml = '<main><h1>Just a title</h1><div>No paragraphs.</div></main>';
       const result = extractMainContent(sampleHtml);
       expect(result).toEqual([]);
     });
 
-    it('should throw an error for invalid HTML input', () => {
-      // Test that the function correctly throws an error when given bad input
+    test('should throw error for invalid HTML input', () => {
       expect(() => extractMainContent(null)).toThrow('Invalid HTML input');
       expect(() => extractMainContent(undefined)).toThrow('Invalid HTML input');
     });
 
+    // NEW SECURITY TESTS
+    test('should remove JavaScript from content', () => {
+      const sampleHtml = `
+        <main>
+          <script>alert('xss')</script>
+          <p>Safe paragraph</p>
+        </main>`;
+      
+      const result = extractMainContent(sampleHtml);
+      expect(result).toEqual(['Safe paragraph']);
+    });
+
+    test('should remove iframes from content', () => {
+      const sampleHtml = `
+        <main>
+          <iframe src="https://evil.com"></iframe>
+          <p>Safe paragraph</p>
+        </main>`;
+      
+      const result = extractMainContent(sampleHtml);
+      expect(result).toEqual(['Safe paragraph']);
+    });
+
+    test('should remove inline event handlers', () => {
+      const sampleHtml = `
+        <main>
+          <p onclick="alert('xss')">This paragraph has onclick</p>
+        </main>`;
+      
+      const result = extractMainContent(sampleHtml);
+      expect(result).toEqual(['This paragraph has onclick']);
+    });
   });
 
-  // --- Note on User Story 1 (PDF) ---
-  // We will test `generatePDF` in the *integration test*.
-  // It's much more effective to test it by checking the
-  // API response, rather than mocking a response stream here.
+  describe('extractMainContentWithStats', () => {
+    test('should return content and sanitization statistics', () => {
+      const sampleHtml = `
+        <main>
+          <script>bad()</script>
+          <iframe src="evil.com"></iframe>
+          <p onclick="bad()">Paragraph 1</p>
+          <p>Paragraph 2</p>
+        </main>`;
+      
+      const result = extractMainContentWithStats(sampleHtml);
+      
+      expect(result.paragraphs).toEqual(['Paragraph 1', 'Paragraph 2']);
+      expect(result.removed.scripts).toBe(1);
+      expect(result.removed.iframes).toBe(1);
+      expect(result.removed.eventHandlers).toBe(1);
+    });
 
+    test('should handle HTML with multiple dangerous elements', () => {
+      const sampleHtml = `
+        <main>
+          <script>bad1()</script>
+          <script>bad2()</script>
+          <iframe src="a.com"></iframe>
+          <iframe src="b.com"></iframe>
+          <object data="bad.swf"></object>
+          <p>Safe content</p>
+        </main>`;
+      
+      const result = extractMainContentWithStats(sampleHtml);
+      expect(result.paragraphs).toEqual(['Safe content']);
+      expect(result.removed.scripts).toBe(2);
+      expect(result.removed.iframes).toBe(2);
+      expect(result.removed.otherDangerous).toBeGreaterThanOrEqual(1);
+    });
+  });
 });

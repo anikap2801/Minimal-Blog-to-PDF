@@ -1,0 +1,5 @@
+// Links to test the project
+
+https://waitbutwhy.com/2015/06/how-tesla-will-change-your-life.html
+
+https://realpython.com/python-lists-tuples/

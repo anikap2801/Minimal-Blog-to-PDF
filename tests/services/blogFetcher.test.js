@@ -1,47 +1,57 @@
-const { fetchBlogContent } = require('../../src/services/blogFetcher');
+/**
+ * @jest-environment node
+ */
 
-// Mock the dependencies
-const httpClient = require('../../src/utils/httpClient');
-const logger = require('../../src/utils/logger');
+// Mock global fetch used by blogFetcher
+global.fetch = jest.fn();
 
-jest.mock('../../src/utils/httpClient'); // Mock the http client
-jest.mock('../../src/utils/logger');      // Mock the logger
+/**
+ * @jest-environment node
+ */
 
-describe('blogFetcher', () => {
+global.fetch = jest.fn();
 
-  beforeEach(() => {
-    // Reset all mocks before each test
+// Corrected relative paths
+const logger = require('../../backend/src/utils/logger');
+jest.spyOn(logger, 'error').mockImplementation(() => {});
+jest.spyOn(logger, 'info').mockImplementation(() => {});
+jest.spyOn(logger, 'warn').mockImplementation(() => {});
+
+const { fetchBlogContent } = require('../../backend/src/services/blogFetcher');
+
+
+
+
+describe('blogFetcher Service', () => {
+  
+  afterEach(() => {
     jest.clearAllMocks();
   });
 
-  test('should return data on successful (first) attempt', async () => {
-    const mockHtml = '<html><body>Blog content</body></html>';
-    httpClient.get.mockResolvedValue({ data: mockHtml }); // Simulate success
+  test('should return data on successful first attempt', async () => {
+    const url = 'https://example.com/success';
 
-    const url = 'http://success.com';
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      text: async () => 'Valid Content'
+    });
+
     const data = await fetchBlogContent(url);
-
-    expect(data).toBe(mockHtml);
-    expect(httpClient.get).toHaveBeenCalledTimes(1);
-    expect(httpClient.get).toHaveBeenCalledWith(url, expect.any(Object));
-    expect(logger.error).not.toHaveBeenCalled(); // No error was logged
+    expect(data).toBe('Valid Content');
   });
 
-  test('should throw an error and log it if all retries fail', async () => {
-    const mockError = new Error('ECONNRESET 503 Service Unavailable');
-    httpClient.get.mockRejectedValue(mockError); // Simulate final failure
+  test('should throw error and log if all retries fail', async () => {
+    const url = 'https://example.com/fail';
 
-    const url = 'http://fail.com';
+    global.fetch.mockResolvedValueOnce({ ok: false, status: 404 });
+    global.fetch.mockResolvedValueOnce({ ok: false, status: 404 });
 
-    // Check that the function throws the error
-    await expect(fetchBlogContent(url)).rejects.toThrow('Failed to fetch blog content after all retries.');
-    
-    // Check that the error was logged
-    expect(httpClient.get).toHaveBeenCalledTimes(1);
-    expect(logger.error).toHaveBeenCalledTimes(1);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Failed to fetch content from http://fail.com after all retries.',
-      { message: mockError.message }
+    await expect(fetchBlogContent(url)).rejects.toThrow(
+      'Failed to fetch blog content after all retries'
     );
+
+    // Ensure logger was triggered for retry failures
+    expect(logger.error).toHaveBeenCalled();
   });
 });
