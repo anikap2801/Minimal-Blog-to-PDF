@@ -8,7 +8,7 @@ const request = require('supertest');
 const nock = require('nock');
 const fs = require('fs');
 
-// Mock Puppeteer service
+// This is Mock Puppeteer service
 jest.mock('../backend/src/services/puppeteerConverter', () => ({
   blogToPDF: jest.fn(async (_) => {
     const fs = require('fs');
