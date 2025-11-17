@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "test": "jest --config ./jest.config.js",
-    "lint": "eslint . --ext .js --fix"
+    "lint": "eslint . --ext .js --fix",
+    "postinstall": "cd backend && npm install"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",
