@@ -1,0 +1,37 @@
+[33mc313e30[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/frontend-app[m[33m)[m front end integrated
+[33m56b9ea5[m[33m ([m[1;31morigin/develop[m[33m, [m[1;32mdevelop[m[33m)[m Merge pull request #36 from pestechnology/feat-url-int
+[33m511e8bd[m[33m ([m[1;31morigin/feat-url-int[m[33m)[m feat : implement content sanitization for PDF security
+[33m57eb59a[m Optimizing pdf generation.
+[33m924ceb4[m fix : allowing pdf generation for 9s, return error code over that
+[33m0fea2ae[m add : optimized the pdf download to be under 15s
+[33mac1373c[m Merge pull request #34 from pestechnology/feat-url-int
+[33m5514117[m fix : ci-cd .
+[33m40c7452[m fix : ci-cd
+[33mf15fb28[m fix : ci-cd
+[33m624b9af[m integration : url sanitizer
+[33m2e48a7a[m Merge pull request #33 from pestechnology/feature/ad-maintanance
+[33m461669f[m[33m ([m[1;31morigin/feature/ad-maintanance[m[33m)[m admin-done-AS
+[33m92e1ce5[m feature/start-conversion
+[33m3b2fd15[m[33m ([m[1;31morigin/feature/start-conversion[m[33m)[m new-conversion-integrated
+[33m4045cb4[m new-conversion-integrated
+[33m1de182c[m new-conversion-integrated
+[33m5319771[m Merge pull request #31 from pestechnology/feature/get-html
+[33m564742e[m[33m ([m[1;31morigin/feature/get-html[m[33m)[m get-html-content
+[33md364524[m Merge pull request #29 from pestechnology/feature/retry-unreachable-sites
+[33m0110f72[m[33m ([m[1;31morigin/feature/retry-unreachable-sites[m[33m)[m retry unreachable sites so that temporary issues handledd
+[33mab375d1[m Merge pull request #26 from pestechnology/feature/error-message-invalid-URLs
+[33m3d90539[m[33m ([m[1;31morigin/feature/error-message-invalid-URLs[m[33m)[m feat(pdf): add validation for invalid URLs and update tests
+[33m3d7271c[m Invalid URL check
+[33m9a72066[m Merge pull request #25 from pestechnology/feature/extract_generate
+[33m67462bf[m[33m ([m[1;31morigin/feature/extract_generate[m[33m)[m Chore: Fix all linting errors
+[33m86e746c[m extract_generate
+[33mf687352[m Merge pull request #24 from pestechnology/feature/log-sanitization
+[33m6688adf[m[33m ([m[1;31morigin/feature/log-sanitization[m[33m)[m lint file chnaged
+[33mce2485c[m chnages made
+[33m16d3a32[m user story 1 and 2 combined
+[33mf31e01e[m Merge pull request #23 from pestechnology/feature-admin-login-api
+[33m0e83d4d[m[33m ([m[1;31morigin/feature-admin-login-api[m[33m)[m added token
+[33m9a57a5d[m added secure password-based login
+[33mf7e317a[m Add enhanced CI/CD workflow
+[33m68132fb[m Add CODEOWNERS file
+[33m121a755[m Initial README commit

@@ -1,4 +1,4 @@
-const URLSanitizer = require('../src/utils/urlSanitizer');
+const URLSanitizer = require('../backend/src/utils/urlSanitizer');
 
 describe('URLSanitizer - HTTPS Only Tests', () => {
   let sanitizer;
@@ -152,6 +152,8 @@ describe('URLSanitizer - HTTPS Only Tests', () => {
       const content = 'Already secure: https://example.com';
       const upgraded = sanitizer.upgradeContentToHttps(content);
       expect(upgraded).toBe(content);
+
+    
     });
   });
 });
